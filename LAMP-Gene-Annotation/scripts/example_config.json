@@ -1,0 +1,79 @@
+{
+  "SPECIES_PANEL": "gyrA",
+  "DETERMINANT_PANEL": "blaTEM1",
+  "SPECIES_GENE": "gyrA",
+  "DETERMINANT_TERM": "(blaTEM-1[Gene] OR blaTEM[All Fields])",
+  "SPECIES_SLEN": [
+    1500,
+    3500
+  ],
+  "DETERMINANT_SLEN": [
+    600,
+    20000
+  ],
+  "INCLUDE_SYNTHETIC": true,
+  "SPECIES_CDS_NT": 2634,
+  "MIN_RECORD_FRACTION": 0.9,
+  "SPECIES_PANEL_TAXA": [
+    "Klebsiella pneumoniae",
+    "Klebsiella variicola",
+    "Klebsiella quasipneumoniae",
+    "Klebsiella quasivariicola",
+    "Klebsiella africana",
+    "Klebsiella oxytoca",
+    "Klebsiella michiganensis",
+    "Klebsiella grimontii",
+    "Klebsiella aerogenes",
+    "Raoultella ornithinolytica",
+    "Escherichia coli",
+    "Enterobacter cloacae",
+    "Citrobacter freundii",
+    "Salmonella enterica",
+    "Serratia marcescens",
+    "Proteus mirabilis"
+  ],
+  "DETERMINANT_PANEL_GENERA": [
+    "Klebsiella",
+    "Escherichia",
+    "Salmonella",
+    "Enterobacter",
+    "Citrobacter",
+    "Acinetobacter",
+    "Pseudomonas",
+    "Shigella"
+  ],
+  "REFERENCES": {
+    "species_reference": [
+      "NC_016845.1",
+      3735897,
+      3738930
+    ],
+    "determinant_reference": [
+      "NG_050145.1",
+      1,
+      1061
+    ]
+  },
+  "MAX_MISMATCH": 2,
+  "THREE_PRIME_NT": 5,
+  "SPAN_MIN": 120,
+  "SPAN_MAX": 250,
+  "PRIMER_SETS": {
+    "gyrA": {
+      "F3": "YOUR_F3_SEQUENCE",
+      "F2": "YOUR_F2_SEQUENCE",
+      "F1c": "YOUR_F1c_SEQUENCE",
+      "B1c": "YOUR_B1c_SEQUENCE",
+      "B2": "YOUR_B2_SEQUENCE",
+      "B3": "YOUR_B3_SEQUENCE"
+    },
+    "blaTEM1": {
+      "F3": "YOUR_F3_SEQUENCE",
+      "F2": "YOUR_F2_SEQUENCE",
+      "F1c": "YOUR_F1c_SEQUENCE",
+      "B1c": "YOUR_B1c_SEQUENCE",
+      "B2": "YOUR_B2_SEQUENCE",
+      "B3": "YOUR_B3_SEQUENCE"
+    }
+  }
+}

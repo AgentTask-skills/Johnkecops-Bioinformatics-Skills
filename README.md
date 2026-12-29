@@ -6,7 +6,7 @@ This repository is not an application and does not ship a single pipeline you ru
 
 Each skill is a folder of markdown: a `SKILL.md` file plus optional chapters, cheatsheets, and reference notes. The agent reads those files when the task matches. You do not compile them. You install them by putting them on disk where the agent looks, then asking it to do the work.
 
-New skills can be deposited here at any time. The folders below are the current holdings, not the ceiling of the collection. A dissertation knowledge base, a teaching-lab protocol, an RNA-methods family, a disease-application pipeline, a teaching app for AI equations, a PRD generator for health AI, a drug-interaction checker, and a journal finder for simulation papers, an R Shiny dashboard builder, and a co-occurrence statistics benchmark already sit side by side; the next deposit does not need to match any of them.
+New skills can be deposited here at any time. The folders below are the current holdings, not the ceiling of the collection. A dissertation knowledge base, a teaching-lab protocol, an RNA-methods family, a disease-application pipeline, a teaching app for AI equations, a PRD generator for health AI, a drug-interaction checker, a journal finder for simulation papers, an R Shiny dashboard builder, a co-occurrence statistics benchmark, a PubPeer review helper, and a LAMP primer validator already sit side by side; the next deposit does not need to match any of them.
 
 ---
 
@@ -43,8 +43,9 @@ The collection is **additive**. Folders are independent. A docking skill, a meta
 | [`Shiny-Dashboard/shiny-dashboard-builder/`](Shiny-Dashboard/) | `shiny-dashboard-builder` | Builds, extends, debugs, or explains R Shiny apps and dashboards from a bundled catalog of about 170 RStudio Shiny examples (layouts, widgets, reactivity, plots, tables, upload/download, modules, dynamic UI, plot brushing, async, custom JavaScript), modernised to bslib and current Shiny idioms. Includes three starter templates (explorer dashboard, modular tabs, upload-and-report) and `scripts/check_app.R`, which smoke-tests the finished app headlessly. A packaged copy (`shiny-dashboard-builder.skill`) and the skill-creator eval workspace sit beside it. |
 | [`cooccurrence-benchmark/`](cooccurrence-benchmark/) | `cooccurrence-benchmark` | Co-occurrence and avoidance of histone marks (or any binary features) across one or more tables, with mandatory rigor guardrails: unit-of-row check first, degenerate-column filtering, two-sided Fisher exact tests with odds ratios and exact confidence intervals, one Benjamini-Hochberg family per source, a simulation-based software check, and honest labelling of curation-effort correlations. Needs scipy and statsmodels. The skill cites a reference implementation, `stats_core.py`, that is not in this folder yet. |
 | [`pubpeer/`](pubpeer/) | `pubpeer` | Post-publication peer review helper. Given a DOI, title, or manuscript text, searches `site:pubpeer.com` for existing threads and summarises flagged concerns (image duplication, statistical anomalies, data availability, methods) with links, or drafts an objective PubPeer comment that cites specific figures and tables and avoids speculating on intent or alleging misconduct. Needs a web search tool for the lookup step. |
+| [`LAMP-Gene-Annotation/`](LAMP-Gene-Annotation/) | `LAMP-Gene-Annotation` | Validates LAMP primer sets in two steps: confirms that a cited accession or locus tag really is the intended gene, then scans a cross-taxon NCBI panel for predicted amplification. The binding model requires all six sites in the right order, strand, and spacing with no 3′-terminal mismatches, instead of relying on BLAST homology. Ships Python scripts for panel fetching, scanning, a heat map, and results tables, plus a self-test and a config template; no primer sequences are included, so supply your own. Results are in silico predictions and still need a wet-lab inclusivity and exclusivity panel. |
 
-These are **current deposits**, not a closed catalogue. Drop another folder at the root (or inside a family directory) when a new method is ready. The transcriptomics protocol, the Alzheimer pipeline, the equations app, the PRD generator, the DDI checker, the journal finder, the Shiny builder, the co-occurrence benchmark, and the PubPeer helper all arrived after the first holdings; none required a new install mechanism. The next skill will be the same.
+These are **current deposits**, not a closed catalogue. Drop another folder at the root (or inside a family directory) when a new method is ready. The transcriptomics protocol, the Alzheimer pipeline, the equations app, the PRD generator, the DDI checker, the journal finder, the Shiny builder, the co-occurrence benchmark, the PubPeer helper, and the LAMP validator all arrived after the first holdings; none required a new install mechanism. The next skill will be the same.
 
 **Packaged deposits.** `drug-interaction-check` and `biosim-journal-finder` are stored as `.skill` files (`shiny-dashboard-builder` also ships one, but its unpacked folder is tracked too, so it needs no unzip), which are zip archives holding `<skill-name>/SKILL.md` plus a `references/` folder. Agents do not read inside the zip, so unzip them before installing (see Method B).
 
@@ -96,8 +97,13 @@ Bioinformatics-Skills/
 │   └── shiny-dashboard-builder-workspace/ ← skill-creator eval iterations and reports
 ├── cooccurrence-benchmark/              ← statistics guardrails
 │   └── SKILL.md
-└── pubpeer/                             ← research integrity / post-publication review
-    └── SKILL.md
+├── pubpeer/                             ← research integrity / post-publication review
+│   └── SKILL.md
+└── LAMP-Gene-Annotation/                ← LAMP primer and annotation checks
+    ├── SKILL.md
+    ├── references/                      ← binding model, panel building, reporting checklist
+    └── scripts/                         ← annotation check, panel fetch, scan, figure, tables,
+                                            example_config.json, self-test
 ```
 
 **Convention for new deposits:** prefer one directory per skill, with `SKILL.md` at the top of that directory. Related skills may share a family folder (as `siRNA-Skills/` does) when they form a single research line. Supporting files — chapters, scripts, reference tables — live next to `SKILL.md`, not at the repository root.
@@ -112,7 +118,7 @@ A skill directory is valid when it contains YAML frontmatter with at least `name
 - Git, to clone or update the library.
 - Optional, per skill: the scientific tools named inside that skill (Python packages, web servers, desktop programs). Installing the library does **not** install AUGUSTUS, BLAST+, Bowtie, TopHat, OpenMM, TensorFlow, RNAxs, or HMMER. Those are pulled in only when you actually run that workflow.
 
-Python 3.10+ covers the OpenMM, Alzheimer, equations-app, and co-occurrence skills. The Shiny builder needs R with the `shiny` and `bslib` packages. The PRD skill needs Node.js with the `docx` npm package. The DDI checker and journal finder need no local software, but they work best when the agent has web search or literature tools (PubMed, ChEMBL) connected; without them they must flag their answers as unverified. The transcriptomics protocol also needs R (edgeR) and the classic NGS toolchain. The protein-domain and siRNA-design skills mix local tools with public web servers; see each `SKILL.md` for the list.
+Python 3.10+ covers the OpenMM, Alzheimer, equations-app, co-occurrence, and LAMP skills. The LAMP skill also needs network access to NCBI E-utilities for its annotation check and panel fetch. The Shiny builder needs R with the `shiny` and `bslib` packages. The PRD skill needs Node.js with the `docx` npm package. The DDI checker and journal finder need no local software, but they work best when the agent has web search or literature tools (PubMed, ChEMBL) connected; without them they must flag their answers as unverified. The transcriptomics protocol also needs R (edgeR) and the classic NGS toolchain. The protein-domain and siRNA-design skills mix local tools with public web servers; see each `SKILL.md` for the list.
 
 ---
 
@@ -224,6 +230,9 @@ ln -s "$REPO/cooccurrence-benchmark" "$SKILLS_HOME/cooccurrence-benchmark"
 # PubPeer post-publication review helper
 ln -s "$REPO/pubpeer" "$SKILLS_HOME/pubpeer"
 
+# LAMP primer specificity and gene annotation checks
+ln -s "$REPO/LAMP-Gene-Annotation" "$SKILLS_HOME/LAMP-Gene-Annotation"
+
 # Packaged skills: unzip straight into the skills directory
 # (each archive already contains its own <skill-name>/ folder)
 unzip "$REPO/DDI-i3L/drug-interaction-check.skill" -d "$SKILLS_HOME"
@@ -289,6 +298,13 @@ Co-occurrence benchmark:
 pip install pandas numpy scipy statsmodels
 ```
 
+LAMP gene annotation and primer specificity (the self-test runs offline):
+
+```bash
+pip install numpy matplotlib
+python3 LAMP-Gene-Annotation/scripts/test_primer_specificity.py
+```
+
 Health-AI PRD generator:
 
 ```bash
@@ -314,6 +330,8 @@ Examples:
 - “Can my patient take rifampicin with warfarin?” / “Apakah simvastatin aman diminum dengan jus grapefruit?”
 - “Build a Shiny dashboard with a file upload, a filter sidebar, and a downloadable report.”
 - “Which histone-mark pairs co-occur or avoid each other in this table? Use Fisher tests with FDR.”
+- “Is there a PubPeer thread on this DOI? Summarise the concerns with links.”
+- “Is this locus tag really the gene it is cited as, and can this LAMP primer set amplify the sister species?”
 - “Where should I submit this RNA MD benchmark? It must be diamond OA, Scopus Q1, and in PubMed.”
 
 You can also invoke a skill by name as a slash command when the agent supports it (`/parikesit-protein-domains`, `/openmm-sirna-md`, and so on).
@@ -386,6 +404,8 @@ Shapes already in this library, all valid:
 - **Research ops** — `biosim-journal-finder` (a verification playbook for venue selection)
 - **App builder** — `shiny-dashboard-builder` (pattern catalog, starter templates, and a headless smoke test)
 - **Statistics guardrails** — `cooccurrence-benchmark` (an ordered checklist that blocks common testing mistakes)
+- **Research integrity** — `pubpeer` (comment lookup and evidence-based critique drafting)
+- **Assay validation** — `LAMP-Gene-Annotation` (a tested scanner driven by one JSON config)
 
 Mix them as the work requires. A future deposit can be any of these, or something else (a database client, another course pack).
 
